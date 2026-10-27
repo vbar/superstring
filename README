@@ -11,10 +11,15 @@ Jonathan S. Turner
 Approximation algorithms for the shortest common superstring problem
 Information and Computation 83, 1-20, 1989
 
-The code does have some shortcuts - most importantly, it uses a
-3rd-party suffix tree instead of an implementation tuned to the
-algorithm - so Turner's performance analysis isn't wholly applicable,
-but it should be enough to play with.
+The suffix tree follows section 3 of the paper: a compacted trie of
+all suffixes, with lists of the strings whose suffixes end at each
+node, lazy deletion and per-string pointers to the node where the
+last lookup ended. It is built by Ukkonen's online algorithm (which
+produces the same tree as McCreight's) and keeps the children of each
+node in a balanced search tree, so the running time is O(m log n)
+plus a factor logarithmic in the alphabet size for the suffix tree
+operations. The code does have some other shortcuts (e.g. the heap
+isn't a Fibonacci heap), but it should be enough to play with.
 
 When run without arguments, superstring expects the input set on its
 standard input, one string per line (IOW the strings cannot contain a
